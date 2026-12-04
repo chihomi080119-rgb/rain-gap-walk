@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="傘忘れた人の、人生ゲーム。雨粒の隙間と軒下を縫って駅まで。" />
+  <title>雨の隙間歩き — 傘、置いてきた</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <div class="night-bg" aria-hidden="true">
+      <div class="sky"></div>
+      <div class="neon neon-cyan"></div>
+      <div class="neon neon-amber"></div>
+      <div class="station-sil"></div>
+      <div class="station-sign">駅</div>
+      <div class="wet-road"></div>
+      <div class="rain-veil"></div>
+    </div>
+
+    <header class="hud" id="hud" hidden>
+      <div class="hud-block">
+        <span class="hud-label">駅まで</span>
+        <span class="hud-value" id="timer">30.0</span>
+      </div>
+      <div class="hud-block hud-center">
+        <div class="wet-meter" aria-label="ぬれ度">
+          <span class="wet-fill" id="wetFill"></span>
+        </div>
+        <span class="wet-label" id="wetLabel">ほぼ乾き</span>
+      </div>
+      <div class="hud-block hud-right">
+        <span class="hud-label">乾き度</span>
+        <span class="hud-value" id="dryScore">100</span>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <div id="eave" class="eave" hidden aria-hidden="true">
+        <span class="eave-label">軒下</span>
+      </div>
+      <div id="player" class="player" hidden aria-hidden="true">
+        <div class="player-body"></div>
+        <div class="player-label">わたし</div>
+      </div>
+    </main>
+
+    <div class="touch-controls" id="touchControls" hidden>
+      <button type="button" class="touch-btn" id="btnLeft" aria-label="左へ移動">◀</button>
+      <button type="button" class="touch-btn" id="btnRight" aria-label="右へ移動">▶</button>
+    </div>
+
+    <section class="panel title-panel" id="titlePanel">
+      <p class="eyebrow">天候あるある・30秒</p>
+      <h1 class="title">雨の隙間歩き</h1>
+      <p class="tagline">傘、置いてきた</p>
+      <p class="howto">左右に動いて雨をよけ、軒下を縫って駅まで乾いたまま。</p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btnStart">はじめる</button>
+      </div>
+      <p class="hint">PC: ← → / A D　／　スマホ: 画面下の左右ボタン</p>
+    </section>
+
+    <section class="panel result-panel" id="resultPanel" hidden>
+      <p class="result-kicker" id="resultKicker">結果</p>
+      <h2 class="result-title" id="resultTitle">ずぶ濡れ</h2>
+      <p class="result-line" id="resultLine"></p>
+      <dl class="stats">
+        <div>
+          <dt>到達</dt>
+          <dd><span id="statTime">0.0</span>秒</dd>
+        </div>
+        <div>
+          <dt>乾き度</dt>
+          <dd id="statDry">0</dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btnRetry">もう一回</button>
+        <button type="button" class="btn ghost" id="btnTitle">タイトルへ</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/game.js"></script>
+</body>
+</html>
